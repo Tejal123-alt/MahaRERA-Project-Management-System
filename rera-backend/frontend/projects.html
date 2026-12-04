@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RERA Mitra | Projects</title>
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem("rera_mitra_theme") === "dark") {
+                    document.documentElement.setAttribute("data-theme", "dark");
+                }
+            } catch (e) {}
+        })();
+    </script>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark main-navbar">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <span class="brand-mark" aria-hidden="true">RM</span>
+                <span>RERA Mitra</span>
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#navbarMenu"
+                    aria-controls="navbarMenu" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMenu">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="projects.html">Projects</a>
+                    </li>
+                </ul>
+
+                <div class="d-flex flex-wrap align-items-center gap-2 ms-lg-3 mt-2 mt-lg-0">
+                    <button type="button" id="themeToggleBtn" class="btn theme-toggle-btn">
+                        Dark Theme
+                    </button>
+                    <div id="navAuthContainer" data-guest-nav="none" class="d-flex align-items-center gap-2"></div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Heading -->
+    <section class="projects-header">
+        <div class="container">
+            <div class="row align-items-center g-3">
+                <div class="col-lg-8">
+                    <span class="hero-label">MAHARERA REGISTERED DEVELOPMENTS</span>
+                    <h1 class="mt-2 mb-2">Explore RERA Projects</h1>
+                    <p class="mb-0">
+                        Search verified MahaRERA project filings, inspect sanctioned building and unit records,
+                        compare multiple properties side-by-side, and check possession timelines.
+                    </p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <div class="projects-header-meta d-inline-flex flex-wrap gap-2">
+                        <span class="projects-header-pill">Official Filings</span>
+                        <span class="projects-header-pill">Date Verification</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search & Filters Section -->
+    <section class="container search-section">
+
+        <div class="filter-panel">
+            <div class="row g-3 align-items-end">
+                <div class="col-12 col-md-6 col-xl-4">
+                    <label for="searchInput" class="form-label fw-semibold">Search Projects</label>
+                    <input type="text" id="searchInput"
+                           class="form-control search-box"
+                           placeholder="Search by name, status, type, or plot/location...">
+                </div>
+
+                <div class="col-6 col-md-3 col-xl-2">
+                    <label for="statusFilter" class="form-label fw-semibold">Project Status</label>
+                    <select id="statusFilter" class="form-select">
+                        <option value="">All Statuses</option>
+                    </select>
+                </div>
+
+                <div class="col-6 col-md-3 col-xl-2">
+                    <label for="typeFilter" class="form-label fw-semibold">Project Type</label>
+                    <select id="typeFilter" class="form-select">
+                        <option value="">All Types</option>
+                    </select>
+                </div>
+
+                <div class="col-6 col-md-4 col-xl-2">
+                    <label for="completionYearFilter" class="form-label fw-semibold">Completion Year</label>
+                    <select id="completionYearFilter" class="form-select">
+                        <option value="">All Years</option>
+                    </select>
+                </div>
+
+                <div class="col-6 col-md-4 col-xl-2">
+                    <label for="completionBeforeFilter" class="form-label fw-semibold">Completion On or Before</label>
+                    <input type="date" id="completionBeforeFilter" class="form-control">
+                </div>
+            </div>
+
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3 pt-2 border-top">
+                <p class="filter-note mb-0">
+                    Note: Detailed location fields (State, District, Taluka, Locality, and Pincode) are shown inside each project's View Details modal.
+                </p>
+                <button type="button" id="resetFiltersBtn" class="btn btn-outline-secondary btn-sm px-3">
+                    Reset Filters
+                </button>
+            </div>
+        </div>
+
+        <div class="projects-section-bar d-flex flex-wrap justify-content-between align-items-center gap-2 mt-4 mb-3">
+            <div>
+                <h4 class="section-heading mb-0">Available Projects</h4>
+                <p class="text-muted small mb-0">Select up to 4 projects to compare attributes or bookmark entries for quick review.</p>
+            </div>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+                <a href="#savedProjectsSection" class="saved-jump-link">
+                    Saved Projects: <span id="savedCountBadge">0</span>
+                </a>
+                <span id="projectCount" class="project-count">Loading...</span>
+            </div>
+        </div>
+
+        <!-- Project Comparison Selection Toolbar -->
+        <div id="compareToolbar" class="compare-toolbar mb-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                <div>
+                    <span class="fw-bold text-dark">Compare Projects Side-by-Side:</span>
+                    <span id="compareSelectionCount" class="ms-1 text-muted">0 of 4 selected (minimum 2 required)</span>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                    <button type="button" id="clearCompareBtn" class="btn btn-outline-secondary btn-sm" disabled>
+                        Clear Selection
+                    </button>
+                    <button type="button" id="compareSelectedBtn" class="btn primary-btn btn-sm" disabled>
+                        Compare Selected Projects
+                    </button>
+                </div>
+            </div>
+            <div id="compareSelectionMessage" class="mt-2"></div>
+        </div>
+
+        <!-- API response will be displayed here -->
+        <div id="projectContainer" class="row g-4">
+
+        </div>
+
+        <!-- Side-by-Side Project Comparison Section -->
+        <div id="sideBySideComparisonSection" class="side-compare-panel mt-5 d-none">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <div>
+                    <h4 class="section-heading mb-1">Side-by-Side Project Comparison</h4>
+                    <p class="text-muted mb-0 small">
+                        Objective comparison of recorded MahaRERA project attributes. Highlighted rows indicate differences across selected projects.
+                    </p>
+                </div>
+                <button type="button" id="closeComparisonBtn" class="btn btn-outline-secondary btn-sm">
+                    Hide Comparison
+                </button>
+            </div>
+            <div id="sideBySideComparisonBody"></div>
+        </div>
+
+        <!-- Saved Projects Section -->
+        <div id="savedProjectsSection" class="saved-projects-panel mt-5">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <div>
+                    <h4 class="section-heading mb-1">Saved Projects</h4>
+                    <p class="text-muted mb-0 small">
+                        Projects bookmarked in this browser for quick review across visits.
+                    </p>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <span id="savedSectionCount" class="project-count">0 Saved</span>
+                    <button type="button" id="clearSavedBtn" class="btn btn-outline-secondary btn-sm d-none">
+                        Clear Saved
+                    </button>
+                </div>
+            </div>
+            <div id="savedProjectsContainer" class="row g-3"></div>
+        </div>
+
+        <!-- Builder vs. RERA Possession Date Comparison Section -->
+        <div id="dateComparisonSection" class="comparison-panel mt-5">
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+                <div>
+                    <h4 class="mb-1">Builder vs. RERA Possession Date Comparison</h4>
+                    <p class="text-muted mb-0">
+                        Compare a builder-promised possession date against official MahaRERA recorded dates.
+                    </p>
+                </div>
+            </div>
+
+            <div class="row g-3 align-items-end">
+                <div class="col-md-5">
+                    <label for="compareProjectSelect" class="form-label fw-semibold">Select Project</label>
+                    <select id="compareProjectSelect" class="form-select">
+                        <option value="">Loading projects...</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label for="builderDateInput" class="form-label fw-semibold">Builder-Provided Possession Date</label>
+                    <input type="date" id="builderDateInput" class="form-control">
+                </div>
+                <div class="col-md-3">
+                    <button type="button" id="compareDatesBtn" class="btn primary-btn w-100 py-2">
+                        Compare Dates
+                    </button>
+                </div>
+            </div>
+
+            <div id="comparisonResult" class="mt-4"></div>
+        </div>
+
+    </section>
+
+    <!-- Project Details Modal -->
+    <div class="modal fade" id="projectModal" tabindex="-1"
+         aria-labelledby="modalProjectName" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable modal-fullscreen-sm-down">
+            <div class="modal-content">
+
+                <div class="modal-header details-modal-header">
+                    <div class="pe-3">
+                        <h5 class="modal-title mb-1" id="modalProjectName">
+                            Project Details
+                        </h5>
+                        <div id="modalProjectSubtitle" class="small text-light opacity-75"></div>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white"
+                            data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body" id="modalProjectBody">
+                </div>
+
+                <div class="modal-footer details-modal-footer">
+                    <button type="button" class="btn btn-outline-secondary btn-sm px-3"
+                            data-bs-dismiss="modal">Close</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container text-center">
+            <p>&copy; 2026 RERA Mitra. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RERA Mitra | Homebuyer Information Portal</title>
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem("rera_mitra_theme") === "dark") {
+                    document.documentElement.setAttribute("data-theme", "dark");
+                }
+            } catch (e) {}
+        })();
+    </script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Sticky Navigation Bar (Brand + Login & Sign Up only) -->
+    <nav class="navbar navbar-expand-lg navbar-dark main-navbar">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="landing.html">
+                <span class="brand-mark" aria-hidden="true">RM</span>
+                <span>RERA Mitra</span>
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#navbarMenu"
+                    aria-controls="navbarMenu" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMenu">
+                <div class="ms-auto d-flex flex-wrap align-items-center gap-2 mt-2 mt-lg-0">
+                    <button type="button" id="themeToggleBtn" class="btn theme-toggle-btn">
+                        Dark Theme
+                    </button>
+                    <a href="login.html" id="landingNavLoginBtn" class="nav-auth-login-btn">Login</a>
+                    <a href="register.html" id="landingNavSignupBtn" class="nav-auth-signup-btn">Sign Up</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Full-Width Hero Section -->
+    <section class="landing-hero">
+        <div class="container">
+            <div class="row align-items-center g-4 g-xl-5">
+                <div class="col-lg-6">
+                    <span class="hero-label">MAHARASHTRA HOMEBUYER INFORMATION PORTAL</span>
+                    <h1 class="landing-hero-title mt-3">
+                        Structured MahaRERA Project Records for Confident Homebuying
+                    </h1>
+                    <p class="landing-hero-text mt-3">
+                        RERA Mitra is a dedicated homebuyer portal built around official MahaRERA
+                        project filings. Review registered developments, examine promoter histories
+                        and sanctioned building details, and verify possession timelines in plain,
+                        accessible language before committing to a purchase.
+                    </p>
+
+                    <div class="d-flex flex-wrap align-items-center gap-3 mt-4">
+                        <a href="login.html" class="btn primary-btn px-4 py-2">Login</a>
+                        <a href="register.html" class="btn nav-cta-btn px-4 py-2">Sign Up</a>
+                    </div>
+
+                    <div class="landing-hero-points mt-4 pt-3">
+                        <div class="landing-point-item">
+                            <strong>Registered Filings</strong>
+                            <span>Land area, FSI approvals, and building counts</span>
+                        </div>
+                        <div class="landing-point-item">
+                            <strong>Timeline Clarity</strong>
+                            <span>Original vs. revised completion dates</span>
+                        </div>
+                        <div class="landing-point-item">
+                            <strong>Saved Shortlists</strong>
+                            <span>Track shortlisted properties across sessions</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="landing-hero-gallery">
+                        <div class="landing-main-photo">
+                            <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=80"
+                                 alt="Modern residential apartment buildings"
+                                 loading="eager"
+                                 onerror="this.remove();">
+                            <span class="media-caption-tag">Residential Apartment Architecture</span>
+                        </div>
+                        <div class="row g-3 mt-1">
+                            <div class="col-6">
+                                <div class="landing-sub-photo">
+                                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80"
+                                         alt="Contemporary housing development exterior"
+                                         loading="eager"
+                                         onerror="this.remove();">
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="landing-sub-photo">
+                                    <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80"
+                                         alt="Completed residential housing project"
+                                         loading="eager"
+                                         onerror="this.remove();">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What RERA Mitra Offers -->
+    <section class="landing-pillars-section">
+        <div class="container">
+            <div class="row align-items-end mb-4">
+                <div class="col-lg-8">
+                    <span class="landing-kicker">WHY HOMEBUYERS USE RERA MITRA</span>
+                    <h2 class="landing-section-heading mt-2">
+                        Official Regulatory Disclosures Organized for Practical Review
+                    </h2>
+                </div>
+                <div class="col-lg-4">
+                    <p class="landing-muted-copy mb-0">
+                        Instead of parsing scattered statutory filings manually, RERA Mitra groups
+                        key compliance and project attributes into clear, structured views.
+                    </p>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="landing-pillar-card">
+                        <span class="feature-step-label">01 &middot; Project Records</span>
+                        <h3>Sanctioned Plans &amp; Unit Inventory</h3>
+                        <p>
+                            Inspect approved FSI, land area in square meters, sanctioned versus
+                            proposed building counts, parking summary, and apartment unit types
+                            recorded under MahaRERA.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="landing-pillar-card">
+                        <span class="feature-step-label">02 &middot; Timeline Verification</span>
+                        <h3>Possession Date Cross-Checking</h3>
+                        <p>
+                            Compare builder-quoted possession dates directly against original and
+                            revised MahaRERA completion timelines so extension history is visible
+                            before you book.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="landing-pillar-card">
+                        <span class="feature-step-label">03 &middot; Account Workspace</span>
+                        <h3>Saved Projects &amp; Search Preferences</h3>
+                        <p>
+                            Save residential reference points, manage preferred project-search
+                            localities with a custom radius, bookmark shortlisted projects, and
+                            keep recent search history organized.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Architectural Showcase Sections -->
+    <section class="landing-showcase-section">
+        <div class="container">
+            <div class="row align-items-center g-4 g-xl-5 mb-5">
+                <div class="col-lg-6">
+                    <div class="landing-feature-photo">
+                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1100&q=80"
+                             alt="High-rise commercial and residential urban architecture"
+                             loading="lazy"
+                             onerror="this.remove();">
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <span class="landing-kicker">STRUCTURED DUE DILIGENCE</span>
+                    <h2 class="landing-section-heading mt-2">
+                        Promoter Accountability, Litigation Flags &amp; Escrow Disclosures
+                    </h2>
+                    <p class="landing-body-copy mt-3">
+                        Understanding a housing project goes beyond brochure pricing. RERA Mitra
+                        surfaces promoter details, appointed architects and engineers, designated
+                        bank accounts, litigation flags, and filed certificates so buyers can ask
+                        informed questions early.
+                    </p>
+                    <ul class="landing-checklist mt-3">
+                        <li>Review promoter entity details, members, and past registration records.</li>
+                        <li>Inspect commencement certificates, layout approvals, and document status.</li>
+                        <li>Compare multiple shortlisted projects side-by-side in a structured table.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="row align-items-center g-4 g-xl-5 flex-lg-row-reverse">
+                <div class="col-lg-6">
+                    <div class="landing-feature-photo">
+                        <img src="https://images.unsplash.com/photo-1515263487990-61b07816b324?auto=format&fit=crop&w=1100&q=80"
+                             alt="Modern multi-storey residential housing complex"
+                             loading="lazy"
+                             onerror="this.remove();">
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <span class="landing-kicker">PERSONALIZED HOMEBUYER ACCOUNT</span>
+                    <h2 class="landing-section-heading mt-2">
+                        Location Preferences and Bookmark Synchronization Across Visits
+                    </h2>
+                    <p class="landing-body-copy mt-3">
+                        Create an account with optional residential and preferred search locations
+                        tailored to your target cities, localities, and search radius. Projects
+                        bookmarked while browsing are preserved in your account securely through
+                        authenticated sessions.
+                    </p>
+                    <ul class="landing-checklist mt-3">
+                        <li>Store one residential reference address and multiple preferred search areas.</li>
+                        <li>Choose a search radius of 5, 10, 25, 50, or 100 kilometres.</li>
+                        <li>Revisit your recent project searches and saved shortlist anytime you sign in.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Closing CTA Section (Login & Sign Up only) -->
+    <section class="cta-section">
+        <div class="container text-center">
+            <h2>Access Your RERA Mitra Homebuyer Account</h2>
+            <p class="mt-2">
+                Sign in to an existing account or register a new profile to manage saved projects and search preferences.
+            </p>
+            <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
+                <a href="login.html" class="btn primary-btn px-4 py-2">Login</a>
+                <a href="register.html" class="btn nav-cta-btn px-4 py-2">Sign Up</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container text-center">
+            <p>&copy; 2026 RERA Mitra. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="auth.js"></script>
+</body>
+</html>
